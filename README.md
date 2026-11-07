@@ -153,4 +153,8 @@ asi_add_plugin(MyPlugin main.cpp LOADING_SCREEN "art/loading.png")
 Библиотека включает MinHook, Dear ImGui, stb и miniaudio. Их лицензии — в [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt);
 этот файл нужно распространять вместе с плагинами, собранными на AsiSDK.
 
+## Обратная связь
+
+Баги, вопросы и предложения — в [Issues](https://github.com/pnwjdw/AsiSDK-by-yorenov/issues).
+
 Автор — **yorenov**.
