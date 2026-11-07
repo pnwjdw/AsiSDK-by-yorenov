@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.25)
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type")
+endif()
+project(AudioPlayback LANGUAGES C CXX)
+
+set(ASI_SDK_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/sdk")
+if(NOT EXISTS "${ASI_SDK_ROOT}/cmake/AsiSDK.cmake")
+    set(ASI_SDK_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../sdk")
+endif()
+if(NOT EXISTS "${ASI_SDK_ROOT}/cmake/AsiSDK.cmake")
+    message(FATAL_ERROR "AsiSDK was not found: unpack the AsiSDK release into sdk/ next to this example or into sdk/ at the repository root")
+endif()
+include("${ASI_SDK_ROOT}/cmake/AsiSDK.cmake")
+
+asi_add_plugin(AudioPlayback main.cpp)
+asi_set_output_directory(AudioPlayback "${CMAKE_CURRENT_SOURCE_DIR}/bin")

@@ -1,0 +1,7 @@
+/sdk/
+/build/
+examples/*/sdk/
+examples/*/bin/
+*.asi
+*.log
+*.zip
