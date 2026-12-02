@@ -35,6 +35,8 @@ void drawHud() {
 }
 
 void drawWindow() {
+    auto& io = ImGui::GetIO();
+    io.MouseDrawCursor = false;
     if (!g_window) return;
     ImGui::SetNextWindowSize(ImVec2(360, 0), ImGuiCond_FirstUseEver);
     if (ImGui::Begin("AsiSDK: рендер и интерфейс", &g_window)) {
@@ -46,6 +48,7 @@ void drawWindow() {
     }
     ImGui::End();
     if (!g_window) (void)asi::gui::setInputCapture(false).ok();
+    io.MouseDrawCursor = g_window && asi::isGameWindowForeground();
 }
 
 }
@@ -54,6 +57,11 @@ ASI_PLUGIN("RenderAndGui", "1.0") {
     asi::script_description(u8"Текст и примитивы поверх игры, окно Dear ImGui по F3");
 
     asi::onD3DPresent(drawHud);
+    asi::gui::onInitialize([] {
+        auto& io = ImGui::GetIO();
+        io.ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
+        io.MouseDrawCursor = false;
+    });
     asi::gui::onFrame(drawWindow);
     asi::onD3DDeviceReset([] { asi::print("устройство D3D сброшено, шрифты восстановлены SDK"); });
 

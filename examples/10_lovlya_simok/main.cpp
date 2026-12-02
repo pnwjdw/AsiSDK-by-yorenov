@@ -220,7 +220,10 @@ void toggleWindow() {
 }
 
 void applyStyle() {
-    ImGui::GetIO().IniFilename = nullptr;
+    auto& io = ImGui::GetIO();
+    io.ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
+    io.MouseDrawCursor = false;
+    io.IniFilename = nullptr;
     ImGuiStyle& style = ImGui::GetStyle();
     style.WindowRounding = 14.0f;
     style.ChildRounding = 10.0f;
@@ -238,6 +241,8 @@ void applyStyle() {
 }
 
 void drawWindow() {
+    auto& io = ImGui::GetIO();
+    io.MouseDrawCursor = false;
     if (!g.window || asi::isPauseMenuActive()) return;
     auto screen = asi::getScreenResolution();
     ImGui::SetNextWindowSize(ImVec2(380, 340), ImGuiCond_FirstUseEver);
@@ -288,6 +293,7 @@ void drawWindow() {
     ImGui::End();
     ImGui::PopStyleVar(2);
     ImGui::PopStyleColor(1);
+    io.MouseDrawCursor = g.window && asi::isGameWindowForeground();
 }
 
 }
