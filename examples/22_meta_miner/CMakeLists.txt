@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.25)
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type")
+endif()
+project(MetaMiner LANGUAGES C CXX)
+
+set(ASI_SDK_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/sdk")
+if(NOT EXISTS "${ASI_SDK_ROOT}/cmake/AsiSDK.cmake")
+    set(ASI_SDK_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../sdk")
+endif()
+if(NOT EXISTS "${ASI_SDK_ROOT}/cmake/AsiSDK.cmake")
+    message(FATAL_ERROR "AsiSDK was not found: unpack the AsiSDK release into sdk/ next to this example or into sdk/ at the repository root")
+endif()
+include("${ASI_SDK_ROOT}/cmake/AsiSDK.cmake")
+
+asi_add_plugin(MetaMiner LOADING_SCREEN OFF main.cpp miner.cpp route.cpp services.cpp)
+asi_set_output_directory(MetaMiner "${CMAKE_CURRENT_SOURCE_DIR}/bin")
+target_link_libraries(MetaMiner PRIVATE winhttp)

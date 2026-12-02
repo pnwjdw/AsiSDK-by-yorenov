@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.25)
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type")
+endif()
+project(ArizonaSkinChanger LANGUAGES C CXX RC)
+
+set(ASI_SDK_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/sdk")
+if(NOT EXISTS "${ASI_SDK_ROOT}/cmake/AsiSDK.cmake")
+    set(ASI_SDK_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../sdk")
+endif()
+if(NOT EXISTS "${ASI_SDK_ROOT}/cmake/AsiSDK.cmake")
+    message(FATAL_ERROR "AsiSDK was not found: unpack the AsiSDK release into sdk/ next to this example or into sdk/ at the repository root")
+endif()
+include("${ASI_SDK_ROOT}/cmake/AsiSDK.cmake")
+
+set(icon_font "${CMAKE_CURRENT_SOURCE_DIR}/fa-solid-900.ttf")
+set(icon_resource "${CMAKE_CURRENT_BINARY_DIR}/skin_changer_icons.rc")
+file(GENERATE OUTPUT "${icon_resource}" CONTENT "SKIN_CHANGER_ICON_FONT RCDATA \"${icon_font}\"\n")
+set_property(SOURCE "${icon_resource}" PROPERTY OBJECT_DEPENDS "${icon_font}")
+
+asi_add_plugin(ArizonaSkinChanger main.cpp skin_search.cpp "${icon_resource}")
+asi_set_output_directory(ArizonaSkinChanger "${CMAKE_CURRENT_SOURCE_DIR}/bin")

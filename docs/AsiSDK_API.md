@@ -125,9 +125,8 @@ cmake --build build --config Release
 
 В репозитории на GitHub примеры лежат без SDK: распакуйте `AsiSDK-1.1.0.zip` из релиза в `sdk\` в корне репозитория
 (раздел 22). `build.cmd` и `CMakeLists.txt` примера ищут SDK сначала в `sdk\` рядом с собой, затем в `sdk\` в корне.
-В архиве `AsiSDK-1.1.0-examples.zip` каждый пример самодостаточен: копия SDK (`sdk\`) и собранный ASI (`bin\`) уже внутри.
-`build.cmd` сам находит Visual Studio, CMake и Ninja, проверяет код выхода каждого шага (при сбое один раз повторяет
-конфигурацию с чистой папкой и сборку) и складывает результат в `bin\`.
+Архив `AsiSDK-1.1.0-examples.zip` содержит примеры на момент выпуска SDK 1.1.0 с копиями SDK и собранными ASI.
+`build.cmd` находит Visual Studio, CMake и Ninja, проверяет код выхода каждого шага и складывает результат в `bin\`.
 
 | Пример | ASI | Что показывает | Управление |
 |---|---|---|---|
@@ -142,8 +141,10 @@ cmake --build build --config Release
 | `09_two_plugins` | `PluginAlpha.asi`, `PluginBeta.asi` | два ASI: экспорт функций, общие команды, выгрузка | `/alpha`, `/beta` |
 | `10_lovlya_simok` | `LovlyaSimok.asi` | перенос скрипта mimgui: стиль, свои кнопки и переключатель, CEF-пакет 215 | F4, `/lovlyasimok` |
 
-Горячие клавиши примеров не пересекаются со стандартными клавишами SA-MP и с F12 (меню LuaExecutor) и не срабатывают,
+Горячие клавиши примеров из таблицы выше не пересекаются со стандартными клавишами SA-MP и с F12 (меню LuaExecutor) и не срабатывают,
 пока открыт ввод чата или консоль SAMPFUNCS. Исключение — F4 в примере 10: клавиша взята из исходного скрипта.
+
+[Переносы Lua-скриптов](../examples/README.md#переносы-lua-скриптов) доступны в репозитории в виде исходников.
 
 ## 3. Минимальный плагин
 
@@ -779,20 +780,26 @@ char g_text[64] = "Привет";
 
 ASI_PLUGIN("GuiExample", "1.0") {
     asi::gui::onInitialize([] {
+        ImGuiIO& io = ImGui::GetIO();
+        io.ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
+        io.MouseDrawCursor = false;
+
         ImGuiStyle& style = ImGui::GetStyle();
         style.WindowRounding = 10.0f;
         style.FrameRounding = 6.0f;
         style.Colors[ImGuiCol_WindowBg] = ImVec4(0.06f, 0.06f, 0.08f, 0.94f);
     });
     asi::gui::onFrame([] {
-        if (!g_open) return;
-        if (ImGui::Begin("Окно AsiSDK", &g_open)) {
-            ImGui::SliderFloat("Значение", &g_value, 0.0f, 1.0f);
-            ImGui::InputText("Текст", g_text, sizeof(g_text));
-            if (ImGui::Button("В журнал")) asi::print("{} {}", g_text, g_value);
+        if (g_open) {
+            if (ImGui::Begin("Окно AsiSDK", &g_open)) {
+                ImGui::SliderFloat("Значение", &g_value, 0.0f, 1.0f);
+                ImGui::InputText("Текст", g_text, sizeof(g_text));
+                if (ImGui::Button("В журнал")) asi::print("{} {}", g_text, g_value);
+            }
+            ImGui::End();
+            if (!g_open) (void)asi::gui::setInputCapture(false).ok();
         }
-        ImGui::End();
-        if (!g_open) (void)asi::gui::setInputCapture(false).ok();
+        ImGui::GetIO().MouseDrawCursor = g_open && asi::isGameWindowForeground();
     });
     asi::lua_thread::create_in_pause([]() -> asi::Task {
         while (true) {
@@ -805,6 +812,11 @@ ASI_PLUGIN("GuiExample", "1.0") {
     });
 }
 ```
+
+В `gui::onInitialize` установите `ImGuiConfigFlags_NoMouseCursorChange`, чтобы Win32-бэкенд ImGui оставлял
+системный курсор под управлением игры и SDK. В конце `gui::onFrame` вычисляйте `MouseDrawCursor` заново,
+включая кадры с закрытым окном. Программный курсор нужен, пока интерактивное меню открыто и игра на переднем плане.
+Для захвата и освобождения ввода при открытии и закрытии меню используйте `gui::setInputCapture`.
 
 | Функция | Описание |
 |---|---|
@@ -1198,10 +1210,10 @@ ASI_PLUGIN("DataExample", "1.0") {
 2. Запустите `build.cmd` в папке нужного примера. Готовый ASI появится в `bin\` этого примера.
 
 `build.cmd` находит Visual Studio через vswhere, настраивает окружение x86 и собирает пример через CMake и Ninja
-(каталог сборки — `%TEMP%\AsiSDK-examples`, его можно задать переменной `ASI_BUILD_ROOT`). Каждый шаг проверяется по коду
-выхода; при сбое конфигурация повторяется с чистой папкой, сборка — ещё один раз.
+(каталог сборки можно задать переменной `ASI_BUILD_ROOT`). Каждый шаг проверяется по коду выхода.
 
-Архив `AsiSDK-1.1.0-examples.zip` из релиза содержит те же примеры уже с копией SDK внутри каждого и собранными ASI.
+Состав архива `AsiSDK-1.1.0-examples.zip` соответствует моменту выпуска SDK 1.1.0. Актуальный список исходников
+включает [переносы Lua-скриптов](../examples/README.md#переносы-lua-скриптов).
 
 ## 23. Приложение: все объявления
 
