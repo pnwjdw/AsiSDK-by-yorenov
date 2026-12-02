@@ -44,8 +44,8 @@ API повторяет имена MoonLoader (`sampAddChatMessage`, `createCar`,
 
 | Файл | Содержимое |
 |---|---|
-| `AsiSDK-1.1.0.zip` | всё для своих плагинов: `include/`, `lib/AsiSDK.lib`, `lib/AsiSDK_API.md`, `cmake/AsiSDK.cmake`, `THIRD_PARTY_NOTICES.txt` |
-| `AsiSDK-1.1.0-examples.zip` | примеры на момент выпуска SDK 1.1.0 с копиями SDK и собранными `.asi` |
+| [`AsiSDK-1.1.0.zip`](https://github.com/pnwjdw/AsiSDK-by-yorenov/releases/download/v1.1.0/AsiSDK-1.1.0.zip) | всё для своих плагинов: `include/`, `lib/AsiSDK.lib`, `lib/AsiSDK_API.md`, `cmake/AsiSDK.cmake`, `THIRD_PARTY_NOTICES.txt` |
+| [`AsiSDK-1.1.0-examples.zip`](https://github.com/pnwjdw/AsiSDK-by-yorenov/releases/download/v1.1.0/AsiSDK-1.1.0-examples.zip) | 31 пример с исходниками и копиями SDK, 32 готовых `.asi` для x86 |
 
 Исходный код самой библиотеки не публикуется: в релизе только заголовки, `AsiSDK.lib` и CMake-модуль.
 
@@ -142,7 +142,7 @@ asi_add_plugin(MyPlugin main.cpp LOADING_SCREEN "art/loading.png")
 | [`09_two_plugins`](examples/09_two_plugins) | два ASI: экспорт функций, общие команды, выгрузка | `/alpha`, `/beta` |
 | [`10_lovlya_simok`](examples/10_lovlya_simok) | перенос скрипта mimgui: стиль, свои кнопки и переключатель, CEF-пакет 215 | F4, `/lovlyasimok` |
 
-[Переносы Lua-скриптов](examples/README.md#переносы-lua-скриптов) добавлены в репозиторий в виде исходников.
+Ещё 21 проект описан в разделе [Переносы Lua-скриптов](examples/README.md#переносы-lua-скриптов).
 
 ## Документация
 

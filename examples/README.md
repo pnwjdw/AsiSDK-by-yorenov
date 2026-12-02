@@ -2,7 +2,7 @@
 
 ## Сборка
 
-1. Скачайте `AsiSDK-1.1.0.zip` со [страницы релиза](https://github.com/pnwjdw/AsiSDK-by-yorenov/releases/latest) и
+1. Для сборки примеров из репозитория скачайте [`AsiSDK-1.1.0.zip`](https://github.com/pnwjdw/AsiSDK-by-yorenov/releases/download/v1.1.0/AsiSDK-1.1.0.zip) и
    распакуйте в `sdk\` в корне репозитория:
 
    ```
@@ -19,8 +19,8 @@
 любой пример можно скопировать отдельно: положите `sdk\` прямо в его папку. Каталог сборки — `%TEMP%\AsiSDK-examples`,
 его можно задать переменной `ASI_BUILD_ROOT`.
 
-В архиве `AsiSDK-1.1.0-examples.zip` находятся примеры на момент выпуска SDK 1.1.0 с копиями SDK и собранными ASI.
-Переносы из раздела ниже доступны в репозитории в виде исходников.
+В архиве [`AsiSDK-1.1.0-examples.zip`](https://github.com/pnwjdw/AsiSDK-by-yorenov/releases/download/v1.1.0/AsiSDK-1.1.0-examples.zip) собран 31 пример. В каждой папке есть исходники и копия SDK.
+Всего в архиве 32 готовых `.asi` для x86. Они лежат в папках `bin\`.
 
 ## Список
 
